@@ -9,10 +9,10 @@
 It sets up Wine for you and keeps it out of sight: pick a game and press Play. Games that
 already have a Mac version open through Steam as usual.
 
-### [⬇ Download EmuSilicon 0.1.1 beta](https://github.com/yabdelsa2862-lab/EmuSilicon/releases/download/v0.1.1/EmuSilicon.dmg) (3 MB)
+### [⬇ Download EmuSilicon 0.1.1](https://github.com/yabdelsa2862-lab/EmuSilicon/releases/download/v0.1.1/EmuSilicon.dmg) (3 MB)
 
 > [!NOTE]
-> This is an early beta. Two Windows games have been tried so far, so expect some games not to work.
+> This is an early version. Two Windows games have been tried so far, so expect some games not to work.
 
 **Website:** [yabdelsa2862-lab.github.io/EmuSilicon](https://yabdelsa2862-lab.github.io/EmuSilicon/)
 
@@ -28,7 +28,7 @@ It was called "EmuPC for Mac" until version 0.1.1.
 ## Install
 
 1. Open `EmuSilicon.dmg` and drag EmuSilicon to Applications.
-2. Open EmuSilicon. macOS will block it, because this beta isn't notarized by Apple.
+2. Open EmuSilicon. macOS will block it, because it isn't notarized by Apple.
    Go to **System Settings › Privacy & Security** and press **Open Anyway**.
 3. Follow the setup. It downloads about 320 MB, then asks you to sign in to Steam with a
    code or your password.

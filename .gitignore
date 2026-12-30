@@ -1,0 +1,5 @@
+.DS_Store
+toolchains/
+xcuserdata/
+app/Madeira/arm64ec-windows/
+CLAUDE.md

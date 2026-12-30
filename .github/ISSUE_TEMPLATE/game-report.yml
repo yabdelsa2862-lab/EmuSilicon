@@ -1,0 +1,33 @@
+name: Game report
+description: Tell us how a Windows game runs in EmuPC for Mac
+title: "Report: "
+labels: ["game-report"]
+body:
+  - type: input
+    id: game
+    attributes:
+      label: Game
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Plays well
+        - Playable with problems
+        - Starts, but isn't playable
+        - Doesn't start
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac and macOS version
+      placeholder: MacBook Air M3, 16 GB, macOS 26.2
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What happened

@@ -1,0 +1,89 @@
+<p align="center"><img src="docs/assets/icon.png" alt="EmuPC for Mac app icon" width="128"></p>
+
+# EmuPC for Mac: play Windows games on Apple silicon
+
+[![Download](https://img.shields.io/badge/download-EmuPC--Mac.dmg-blue)](https://github.com/yabdelsa2862-lab/EmuPC-Mac/releases/download/v0.1/EmuPC-Mac.dmg)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+
+**EmuPC is a free, open-source Mac app that runs Windows games from your Steam library.**
+It sets up Wine for you and keeps it out of sight: pick a game and press Play. Games that
+already have a Mac version open through Steam as usual.
+
+### [⬇ Download EmuPC for Mac 0.1 beta](https://github.com/yabdelsa2862-lab/EmuPC-Mac/releases/download/v0.1/EmuPC-Mac.dmg) (3 MB)
+
+> [!NOTE]
+> This is an early beta. Two Windows games have been tried so far, so expect some games not to work.
+
+Looking for the iPhone and iPad app? It's at [yabdelsa2862-lab/EmuPC](https://github.com/yabdelsa2862-lab/EmuPC).
+
+## You need
+
+- A Mac with Apple silicon (M1 or later) and macOS 26 or later
+- Rosetta
+- The Steam app for Mac, signed in at least once. EmuPC reads your game list from it.
+
+## Install
+
+1. Open `EmuPC-Mac.dmg` and drag EmuPC to Applications.
+2. Open EmuPC. macOS will block it, because this beta isn't notarized by Apple.
+   Go to **System Settings › Privacy & Security** and press **Open Anyway**.
+3. Follow the setup. It downloads about 320 MB, then asks you to sign in to Steam with a
+   code or your password.
+
+## What it does
+
+- Shows your Steam library in a native Mac interface
+- Downloads and runs Windows games that have no Mac version
+- Draws DirectX 11 through Apple's Metal
+- Syncs Steam Cloud saves before and after each game, and keeps a backup of anything it replaces
+- Has an optional FPS counter
+- Marks games whose anti-cheat is known to block them
+
+## Games tried
+
+| Game | Result |
+|---|---|
+| R.E.P.O. | Reaches its menu and keeps running, 144 FPS |
+| PEAK (DirectX 11 option) | Reaches the Airport, joins an online room, about 50 FPS |
+
+Tried another one? [Tell us how it went](https://github.com/yabdelsa2862-lab/EmuPC-Mac/issues/new/choose),
+even if it didn't start.
+
+## Known limits
+
+- Games that need DirectX 12 don't work.
+- Many games with anti-cheat won't start.
+- Uploading Steam Cloud saves hasn't been tested yet. You can turn cloud saves off for each game.
+- Only Steam is supported on the Mac.
+
+## FAQ
+
+**Can I play Windows Steam games on a Mac without Windows?**
+Some of them. EmuPC uses Wine, which runs Windows programs without a copy of Windows, and
+turns DirectX into Metal. You need to own the game on Steam.
+
+**How is it different from CrossOver or Whisky?**
+They use the same idea. EmuPC is only for Steam games: it shows your library, downloads the
+game and starts it, with no bottles to set up. CrossOver is a paid app that supports far more software.
+
+**Does it work on Intel Macs?**
+No. It needs Apple silicon.
+
+**Is it safe to press Open Anyway?**
+The source is all here, so you can read it or build the app yourself. The release page lists the
+download's SHA-256 so you can check that your copy is the same file.
+
+## Build it yourself
+
+See [mac/README.md](mac/README.md). The Mac app is in [`mac/`](mac), the Steam code it shares with
+the iPhone app is in [`app/Madeira/`](app/Madeira), and the game launcher is in [`madeira-dock/`](madeira-dock).
+
+## Credits and license
+
+EmuPC is built on [Madeira](https://github.com/willfaust/Madeira) by Will Faust and its contributors,
+[Madeira Dock](https://github.com/125hz/madeira-dock), [Wine](https://www.winehq.org) and
+[DXMT](https://github.com/3Shain/dxmt). It is licensed under [GPL-3.0](LICENSE); see also the
+[license exception](LICENSE-EXCEPTION.md) and [third-party notices](THIRD-PARTY-NOTICES.md).
+
+EmuPC includes no games, doesn't bypass DRM or anti-cheat, and isn't affiliated with Valve or any
+publisher. See the [Terms of Use](TERMS.md).

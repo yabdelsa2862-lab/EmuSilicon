@@ -121,7 +121,7 @@ enum Engine {
         try? fm.removeItem(at: report)
         try fm.createDirectory(at: transfer.deletingLastPathComponent(), withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
         guard fm.createFile(atPath: transfer.path, contents: try transferData(account: account, token: token, app: game.id), attributes: [.posixPermissions: 0o600]) else {
-            throw EmuError("EmuPC could not prepare your Steam sign-in.")
+            throw EmuError("EmuSilicon could not prepare your Steam sign-in.")
         }
         var extra = [
             "MADEIRA_STEAM_HOST_PROBE": "1", "MADEIRA_STEAM_HOST_SESSION": "1", "MADEIRA_STEAM_HOST_LOGIN": "1", "MADEIRA_STEAM_HOST_LAUNCH": "1",
@@ -157,11 +157,11 @@ enum Engine {
     static func failure(result: Int, report: [String: String]) -> String? {
         switch (result, Int(report["launch-client-error"] ?? "")) {
         case (0, _): nil
-        case (30, _): "EmuPC's Steam support does not match. Set up Windows games again."
+        case (30, _): "EmuSilicon's Steam support does not match. Set up Windows games again."
         case (34, _): report["session-authenticated-online"] == "1" ? "Steam did not confirm in time that you own this game. Try again."
             : "Steam did not finish signing in. Check your connection, or sign in again."
         case (35, _), (_, 5): "Steam says this account does not own this game."
-        case (37, _): "EmuPC could not pass on your Steam sign-in. Try again."
+        case (37, _): "EmuSilicon could not pass on your Steam sign-in. Try again."
         case (49, _): "Steam could not prepare this game for your account. Try again."
         case (50...52, _): "Connect to the internet and start the game once. It can start offline after that."
         case (_, 6), (_, 21): "Steam could not be reached. Check your connection."
@@ -213,7 +213,7 @@ enum Engine {
             }
         }
         guard let source = Bundle.main.url(forResource: "dockhost", withExtension: "exe") else {
-            throw EmuError("This copy of EmuPC was built without its Steam host. See mac/README.md.")
+            throw EmuError("This copy of EmuSilicon was built without its Steam host. See mac/README.md.")
         }
         try replace(host, with: source)
         if !isReady {
@@ -287,7 +287,7 @@ enum Engine {
         let start = Data([0xC7, 0x04, 0x1E])
         guard let place = library.range(of: start + Data("wine".utf8)),
               library.range(of: start + Data("wine".utf8), in: place.upperBound..<library.endIndex) == nil else {
-            throw EmuError("The engine is not the version EmuPC knows.")
+            throw EmuError("The engine is not the version EmuSilicon knows.")
         }
         var result = library
         result.replaceSubrange(place, with: start + Data("Game".utf8))

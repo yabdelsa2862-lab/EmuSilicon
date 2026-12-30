@@ -111,7 +111,7 @@ enum SteamLibrary {
         let fm = FileManager.default
         let folder = steam.appending(path: "appcache/appinfo")
         guard let files = try? fm.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil) else {
-            throw EmuError("Open Steam once and sign in, so EmuPC can find your games.")
+            throw EmuError("Open Steam once and sign in, so EmuSilicon can find your games.")
         }
         var apps: [Int: VDF] = [:]
         var failure: Error?

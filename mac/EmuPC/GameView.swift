@@ -25,10 +25,10 @@ struct GameView: View {
                         note("This game uses \(names.formatted()). Anti-cheat usually blocks Windows games on a Mac, so it may not start, or may only work offline.", "exclamationmark.shield.fill")
                     }
                     if game.needsDirectX12 {
-                        note("This game needs DirectX 12, which EmuPC can't run yet. It won't start.", "exclamationmark.triangle.fill")
+                        note("This game needs DirectX 12, which EmuSilicon can't run yet. It won't start.", "exclamationmark.triangle.fill")
                     }
                     if game.oldMacBuild {
-                        note("The Mac version is 32-bit, which macOS no longer runs. EmuPC uses the Windows version.", "info.circle.fill")
+                        note("The Mac version is 32-bit, which macOS no longer runs. EmuSilicon uses the Windows version.", "info.circle.fill")
                     }
                     GlassEffectContainer(spacing: 14) {
                         HStack(spacing: 14) {

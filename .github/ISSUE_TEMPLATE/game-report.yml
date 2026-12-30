@@ -1,5 +1,5 @@
 name: Game report
-description: Tell us how a Windows game runs in EmuPC for Mac
+description: Tell us how a Windows game runs in EmuSilicon
 title: "Report: "
 labels: ["game-report"]
 body:

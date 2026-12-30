@@ -119,7 +119,7 @@ enum SteamError: LocalizedError, Equatable {
         case .contentHTTP(let status):
             return "Download failed: Content server returned HTTP \(status)."
         case .contentRefused(let status):
-            return "Steam's download servers would not hand out this game's file list (HTTP \(status)), even after EmuPC asked Steam for new download permission. Wait a few minutes and tap Try again; downloaded parts are kept. If it keeps happening, check that the game still shows in your Steam library and send EmuPC's log."
+            return "Steam's download servers would not hand out this game's file list (HTTP \(status)), even after EmuSilicon asked Steam for new download permission. Wait a few minutes and tap Try again; downloaded parts are kept. If it keeps happening, check that the game still shows in your Steam library and send EmuSilicon's log."
         case .decryptionFailed(let reason):
             return "Decryption failed: \(reason)"
         case .decompressionFailed:

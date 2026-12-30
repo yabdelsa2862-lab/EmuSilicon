@@ -39,7 +39,7 @@ struct RootView: View {
         .animation(.smooth(duration: 0.35), value: tab)
         .sheet(isPresented: $model.showsSignIn) { SignInSheet() }
         .onChange(of: search) { if !search.isEmpty { tab = .library; opened = nil } }
-        .alert("EmuPC", isPresented: Binding(get: { model.error != nil }, set: { if !$0 { model.error = nil } })) {
+        .alert("EmuSilicon", isPresented: Binding(get: { model.error != nil }, set: { if !$0 { model.error = nil } })) {
             Button("OK") {}
         } message: { Text(model.error ?? "") }
         .modifier(SaveQuestionAlert())
@@ -107,8 +107,8 @@ struct SaveQuestionAlert: ViewModifier {
                 guard let time = times.max(), time > 0 else { return "none" }
                 return Date(timeIntervalSince1970: Double(time)).formatted(date: .abbreviated, time: .shortened)
             }
-            return "Steam Cloud and this Mac have different saves.\n\nSteam Cloud: \(newest(entries.map(\.cloudTime)))\nThis Mac: \(newest(entries.map(\.localTime)))\n\nEmuPC keeps a backup of the ones you replace."
-        case .unreachable(let reason): return "\(reason) You can play now, and EmuPC syncs next time."
+            return "Steam Cloud and this Mac have different saves.\n\nSteam Cloud: \(newest(entries.map(\.cloudTime)))\nThis Mac: \(newest(entries.map(\.localTime)))\n\nEmuSilicon keeps a backup of the ones you replace."
+        case .unreachable(let reason): return "\(reason) You can play now, and EmuSilicon syncs next time."
         case nil: return ""
         }
     }
@@ -482,10 +482,10 @@ struct SetupCard: View {
     }
     private var detail: String {
         switch model.setup {
-        case .needed: "EmuPC downloads what it needs, about 320 MB, and sets it up by itself."
+        case .needed: "EmuSilicon downloads what it needs, about 320 MB, and sets it up by itself."
         case .working: "This takes a few minutes. You can keep browsing."
-        case .locked: "macOS asks before a new version of EmuPC may use it. Your Mac password unlocks it."
-        case .signIn, .ready: "Scan a code with the Steam app, or use your password. EmuPC does the rest."
+        case .locked: "macOS asks before a new version of EmuSilicon may use it. Your Mac password unlocks it."
+        case .signIn, .ready: "Scan a code with the Steam app, or use your password. EmuSilicon does the rest."
         }
     }
 }
@@ -562,7 +562,7 @@ struct SignInSheet: View {
         }
         .textFieldStyle(.roundedBorder).controlSize(.large).multilineTextAlignment(.leading).autocorrectionDisabled()
         proceed("Sign In", ready: !account.trimmingCharacters(in: .whitespaces).isEmpty && !password.isEmpty, action: submit)
-        Text("Use your Steam account name, not your email. EmuPC sends your password only to Steam and never saves it.")
+        Text("Use your Steam account name, not your email. EmuSilicon sends your password only to Steam and never saves it.")
             .font(.callout).foregroundStyle(.secondary)
     }
 

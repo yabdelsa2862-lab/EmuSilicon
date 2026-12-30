@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EmuSilicon: play Windows games on Mac, free</title>
+<meta name="description" content="Play Windows games from your Steam library on a Mac with Apple silicon. EmuSilicon is a free, open-source Mac app. No copy of Windows needed.">
+<link rel="canonical" href="https://yabdelsa2862-lab.github.io/EmuSilicon/">
+<link rel="icon" href="assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EmuSilicon: play Windows games on Mac, free">
+<meta property="og:description" content="A free, open-source Mac app that runs Windows games from your Steam library on Apple silicon.">
+<meta property="og:image" content="https://yabdelsa2862-lab.github.io/EmuSilicon/assets/icon-512.png">
+<meta property="og:url" content="https://yabdelsa2862-lab.github.io/EmuSilicon/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "EmuSilicon", "operatingSystem": "macOS 26 or later", "applicationCategory": "GameApplication", "softwareVersion": "0.1.1", "downloadUrl": "https://github.com/yabdelsa2862-lab/EmuSilicon/releases/download/v0.1.1/EmuSilicon.dmg", "url": "https://yabdelsa2862-lab.github.io/EmuSilicon/", "image": "https://yabdelsa2862-lab.github.io/EmuSilicon/assets/icon-512.png", "description": "Free, open-source Mac app that runs Windows games from your Steam library on Apple silicon.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<style>
+:root{color-scheme:dark;--bg:#0b0b0f;--line:#2a2a33;--text:#f3f3f6;--soft:#b3b3c0;--link:#a9c4ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,footer{max-width:760px;margin:0 auto;padding:0 22px}
+.hero{padding:64px 0 48px}
+.hero img{width:132px;height:132px;display:block;margin:0 0 20px -13px}
+h1{font-size:clamp(36px,7vw,58px);line-height:1.06;letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
+h2{font-size:26px;letter-spacing:-.015em;line-height:1.2;margin:0 0 14px}
+section{padding:36px 0;border-top:1px solid var(--line)}
+p{margin:0 0 14px;max-width:62ch} .soft{color:var(--soft)}
+a{color:var(--link)} a:focus-visible,summary:focus-visible{outline:2px solid var(--link);outline-offset:4px;border-radius:6px}
+.btn{display:inline-block;background:#f3f3f6;color:#0b0b0f;font-weight:600;text-decoration:none;padding:13px 22px;border-radius:12px;margin:10px 18px 14px 0}
+.btn:hover{background:#fff}
+ul,ol{margin:0;padding-left:22px} li{margin:0 0 9px}
+table{width:100%;border-collapse:collapse} th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top} th{color:var(--soft);font-weight:500}
+details{border-bottom:1px solid var(--line);padding:14px 0} summary{cursor:pointer;font-weight:600} details p{margin:10px 0 0;color:var(--soft)}
+footer{padding-top:30px;padding-bottom:56px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+<img src="assets/icon-512.png" alt="EmuSilicon app icon, a glossy game controller" width="132" height="132">
+<h1>Play Windows games on your Mac.</h1>
+<p>EmuSilicon is a free app that runs Windows games from your Steam library on Macs with Apple silicon. You don't need a copy of Windows.</p>
+<a class="btn" href="https://github.com/yabdelsa2862-lab/EmuSilicon/releases/download/v0.1.1/EmuSilicon.dmg">Download for Mac</a><a style="white-space:nowrap" href="https://github.com/yabdelsa2862-lab/EmuSilicon">Source on GitHub</a>
+<p class="soft">0.1.1 beta, 3 MB. Needs macOS 26 and an M1 or later.</p>
+</div>
+<section><h2>What it does</h2><ul>
+<li>Shows your Steam library in a native Mac app</li>
+<li>Downloads and runs Windows games that have no Mac version</li>
+<li>Opens games that do have a Mac version through Steam, as usual</li>
+<li>Syncs Steam Cloud saves and keeps a backup of anything it replaces</li>
+</ul></section>
+<section><h2>Games tried so far</h2>
+<p>This is an early beta, so expect some games not to work.</p>
+<table><tr><th>Game</th><th>Result</th></tr>
+<tr><td>R.E.P.O.</td><td>Reaches its menu and keeps running, 144 FPS</td></tr>
+<tr><td>PEAK (DirectX 11 option)</td><td>Joins an online room, about 50 FPS</td></tr></table>
+<p style="margin-top:16px"><a href="https://github.com/yabdelsa2862-lab/EmuSilicon/issues/new/choose">Report how another game runs</a></p></section>
+<section><h2>Install</h2><ol>
+<li>Get the Steam app for Mac and sign in once. EmuSilicon reads your game list from it. You also need Rosetta.</li>
+<li>Open <b>EmuSilicon.dmg</b> and drag EmuSilicon to Applications.</li>
+<li>Open it. macOS will block it the first time, so go to <b>System Settings › Privacy &amp; Security</b> and press <b>Open Anyway</b>.</li>
+<li>Follow the setup. It downloads about 320 MB, then asks you to sign in to Steam.</li>
+</ol></section>
+<section><h2>Questions</h2>
+<details><summary>Can I play Windows Steam games on a Mac without Windows?</summary><p>Some of them. EmuSilicon uses Wine, which runs Windows programs without a copy of Windows, and turns DirectX into Apple's Metal. You need to own the game on Steam.</p></details><details><summary>Is EmuSilicon free?</summary><p>Yes. It costs nothing and the source code is public under the GPL-3.0 license. You only pay for the games you buy on Steam.</p></details><details><summary>Which Macs does it work on?</summary><p>Macs with Apple silicon (M1 or later) on macOS 26 or later. Intel Macs don't work.</p></details><details><summary>How is it different from CrossOver or Whisky?</summary><p>They use the same idea. EmuSilicon is only for Steam games: it shows your library, downloads the game and starts it, with no bottles to set up. CrossOver is a paid app that supports far more software.</p></details><details><summary>Why does macOS block it the first time?</summary><p>This beta isn't notarized by Apple. Go to System Settings, Privacy &amp; Security, and press Open Anyway. The source is public, and the release page lists the download's SHA-256 so you can check your copy.</p></details><details><summary>Which games don't work?</summary><p>Games that need DirectX 12, and many games with anti-cheat. EmuSilicon marks the anti-cheat games it knows about.</p></details>
+</section>
+</main>
+<footer><p>Got an iPhone or iPad? <a href="https://yabdelsa2862-lab.github.io/EmuPC/">EmuPC</a> plays Windows games there.</p>
+<p>Built on <a href="https://github.com/willfaust/Madeira">Madeira</a>, <a href="https://www.winehq.org">Wine</a> and <a href="https://github.com/3Shain/dxmt">DXMT</a>. Free software under the <a href="https://github.com/yabdelsa2862-lab/EmuSilicon/blob/main/LICENSE">GPL-3.0</a>. Includes no games. Not affiliated with Apple, Microsoft or Valve.</p></footer>
+</body>
+</html>

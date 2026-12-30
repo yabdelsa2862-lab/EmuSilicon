@@ -168,7 +168,7 @@ import Foundation
         request.writeUInt32(fieldNumber: 9, value: steam.cellID)
         request.writeUInt64(fieldNumber: 13, value: batch)
         let answer = try SteamCloudUploadBlock.parse(try await steam.callServiceMethod(method: .cloudClientBeginFileUpload, body: request.data, timeout: 30))
-        guard !answer.encrypt else { throw EmuError("Steam asked for an encrypted upload, which EmuPC cannot do.") }
+        guard !answer.encrypt else { throw EmuError("Steam asked for an encrypted upload, which EmuSilicon cannot do.") }
         var problem: Error?
         do { try await SteamCloudTransfer.send(file, blocks: answer.blocks) } catch { problem = error }
         var commit = ProtobufEncoder()

@@ -7,7 +7,7 @@ struct EmuPCApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
 
     var body: some Scene {
-        Window("EmuPC", id: "main") {
+        Window("EmuSilicon", id: "main") {
             RootView()
                 .environment(delegate.model)
                 .frame(minWidth: 940, minHeight: 560)
@@ -25,9 +25,9 @@ struct EmuPCApp: App {
                 Button("Sign Out of Steam") { delegate.model.signOut() }.disabled(delegate.model.setup != .ready || delegate.model.session != nil)
             }
             CommandGroup(replacing: .appInfo) {
-                Button("About EmuPC") {
+                Button("About EmuSilicon") {
                     NSApp.orderFrontStandardAboutPanel(options: [.credits: NSAttributedString(
-                        string: "Windows games run with Wine, DXMT and MoltenVK. EmuPC is free software under the GNU GPL, version 3 or later.",
+                        string: "Windows games run with Wine, DXMT and MoltenVK. EmuSilicon is free software under the GNU GPL, version 3 or later.",
                         attributes: [.font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.secondaryLabelColor])])
                 }
             }

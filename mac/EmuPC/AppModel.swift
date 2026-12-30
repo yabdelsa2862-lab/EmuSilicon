@@ -359,7 +359,7 @@ final class AppModel {
             Log.write("[cloud] app=\(game.id) failed after play reason=\(SteamSignIn.reason(error))")
             cloudNotes[game.id] = "Not synced"
             if self.error == nil {
-                self.error = "Your \(game.title) saves are on this Mac but did not reach Steam Cloud. EmuPC tries again the next time you play. \(SteamSignIn.message(error))"
+                self.error = "Your \(game.title) saves are on this Mac but did not reach Steam Cloud. EmuSilicon tries again the next time you play. \(SteamSignIn.message(error))"
             }
         }
     }

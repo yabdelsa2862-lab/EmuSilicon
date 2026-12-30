@@ -1,7 +1,7 @@
 #!/bin/zsh
-# Builds the copy of EmuPC for Mac that other people download: no certificate, no local
+# Builds the copy of EmuSilicon that other people download: no certificate, no local
 # paths. Fails when anything in it could identify the person who built it.
-# Usage: mac/build-public.sh <output folder>      -> <output folder>/EmuPC-Mac.dmg
+# Usage: mac/build-public.sh <output folder>      -> <output folder>/EmuSilicon.dmg
 set -euo pipefail
 here=${0:A:h}
 out=${1:?"Usage: mac/build-public.sh <output folder>"}; mkdir -p $out; out=${out:A}
@@ -12,26 +12,26 @@ xcodebuild -quiet -project $here/EmuPC.xcodeproj -scheme EmuPC -configuration Re
     OTHER_SWIFT_FLAGS="-file-prefix-map ${here:h}=/emupc -file-prefix-map $out=/emupc" \
     OTHER_CFLAGS="-ffile-prefix-map=${here:h}=/emupc -ffile-prefix-map=$out=/emupc" build > $out/build.log 2>&1 \
     || { grep error: $out/build.log; exit 1 }
-app=$out/EmuPC.app
+app=$out/EmuSilicon.app
 [[ ! -e $app ]] || rm -r $app
-ditto --norsrc --noextattr --noacl $out/build/Build/Products/Release/EmuPC.app $app
+ditto --norsrc --noextattr --noacl $out/build/Build/Products/Release/EmuSilicon.app $app
 [[ -f $app/Contents/Resources/dockhost.exe && -f $app/Contents/Resources/DisplayBridge.dylib ]] || { echo "The app is incomplete"; exit 1 }
-strip -x $app/Contents/MacOS/EmuPC $app/Contents/Resources/DisplayBridge.dylib 2>/dev/null
+strip -x $app/Contents/MacOS/EmuSilicon $app/Contents/Resources/DisplayBridge.dylib 2>/dev/null
 plutil -remove BuildMachineOSBuild $app/Contents/Info.plist
 codesign -f -s - $app/Contents/Resources/DisplayBridge.dylib 2>/dev/null
 codesign -f -s - --options runtime $app 2>/dev/null
 codesign --verify --strict --deep $app
 
-# The disk image: drag EmuPC to Applications.
+# The disk image: drag EmuSilicon to Applications.
 tools=$out/dmg-tools
 [[ -x $tools/bin/dmgbuild ]] || { python3 -m venv $tools && $tools/bin/pip -q install dmgbuild==1.6.5 2>/dev/null }
-dmg=$out/EmuPC-Mac.dmg
+dmg=$out/EmuSilicon.dmg
 rm -f $dmg
-$tools/bin/dmgbuild -s $here/dmg/settings.py -D app=$app -D background=$here/dmg/background.tiff EmuPC $dmg > $out/dmg.log
+$tools/bin/dmgbuild -s $here/dmg/settings.py -D app=$app -D background=$here/dmg/background.tiff EmuSilicon $dmg > $out/dmg.log
 mount=$(mktemp -d)
 hdiutil attach -quiet -readonly -nobrowse -mountpoint $mount $dmg
 trap 'hdiutil detach -quiet $mount' EXIT
-codesign --verify --strict --deep $mount/EmuPC.app
+codesign --verify --strict --deep $mount/EmuSilicon.app
 
 python3 -I - $mount $out ${here:h} <<'PY'
 import getpass, os, re, socket, subprocess, sys
